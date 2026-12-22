@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d16">
+    <title>EmberWatch | AI Fire & Smoke Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark"><span></span><span></span><span></span></div>
+            <div>
+                <div class="brand-name">EMBER<span>WATCH</span></div>
+                <div class="brand-caption">AI SAFETY INTELLIGENCE</div>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active" data-page="overview">
+                <span class="nav-icon">◫</span><span>Overview</span>
+            </a>
+            <a href="#monitoring" class="nav-link" data-page="monitoring">
+                <span class="nav-icon">◉</span><span>Live Monitoring</span>
+                <span class="nav-live-dot"></span>
+            </a>
+            <a href="#demonstration" class="nav-link" data-page="demonstration">
+                <span class="nav-icon">▷</span><span>AI Demonstration</span>
+            </a>
+            <a href="#history" class="nav-link" data-page="history">
+                <span class="nav-icon">▤</span><span>Detection History</span>
+            </a>
+            <a href="#evidence" class="nav-link" data-page="evidence">
+                <span class="nav-icon">▧</span><span>Evidence Gallery</span>
+            </a>
+            <a href="#alerts" class="nav-link" data-page="alerts">
+                <span class="nav-icon">♧</span><span>Alert Center</span>
+            </a>
+        </nav>
+
+        <div class="workspace-label system-label">SYSTEM</div>
+        <nav class="navigation">
+            <a href="#health" class="nav-link" data-page="health">
+                <span class="nav-icon">⌁</span><span>System Health</span>
+            </a>
+            <a href="#settings" class="nav-link" data-page="settings">
+                <span class="nav-icon">⚙</span><span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-mini-card">
+                <div class="mini-card-top">
+                    <span class="mini-status-dot"></span>
+                    <span>PROJECT STATUS</span>
+                </div>
+                <div class="mini-card-title" id="sidebarSystemStatus">Backend not connected</div>
+                <div class="mini-card-sub">AI monitoring platform</div>
+                <div class="mini-progress"><span id="systemProgress"></span></div>
+            </div>
+            <div class="profile-row">
+                <div class="profile-avatar">EW</div>
+                <div class="profile-info">
+                    <strong>EmberWatch</strong>
+                    <span>Research prototype</span>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+                <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Overview</strong></div>
+            </div>
+            <div class="topbar-right">
+                <div class="system-pill">
+                    <span class="status-dot" id="topStatusDot"></span>
+                    <span id="topSystemStatus">Backend offline</span>
+                </div>
+                <div class="topbar-divider"></div>
+                <div class="clock-block">
+                    <strong id="clock">--:--:--</strong>
+                    <span id="dateText">Loading date</span>
+                </div>
+                <button class="icon-button notification-button" id="notificationButton" aria-label="Alerts">
+                    ♧<span class="notification-count" id="notificationCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section class="page-section active" id="page-overview">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENT FIRE SAFETY PLATFORM</div>
+                        <h1>Command <span>Center</span></h1>
+                        <p class="page-description">Monitor your environment. Detect threats. Respond faster.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <span class="environment-tag"><span class="tiny-green-dot"></span> LOCAL ENVIRONMENT</span>
+                        <button class="button button-primary" id="goMonitoring"> <span>◉</span> Open Monitoring</button>
+                    </div>
+                </div>
+
+                <div class="welcome-strip">
+                    <div class="welcome-symbol">✳</div>
+                    <div class="welcome-copy">
+                        <strong>Welcome to EmberWatch</strong>
+                        <span>Your AI-powered fire and smoke monitoring workspace is ready. Connect a camera to begin live analysis.</span>
+                    </div>
+                    <span class="strip-tag">YOLOv8 · COMPUTER VISION</span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">TOTAL DETECTIONS</span><span class="stat-icon purple">⌁</span></div>
+                        <div class="stat-value" id="totalDetections">—</div>
+                        <div class="stat-foot"><span class="stat-neutral">Session count</span><span class="stat-foot-icon">↗</span></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">FIRE EVENTS</span><span class="stat-icon red">♨</span></div>
+                        <div class="stat-value" id="fireDetections">—</div>
+                        <div class="stat-foot"><span class="stat-neutral">Detected fire objects</span></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">SMOKE EVENTS</span><span class="stat-icon orange">≋</span></div>
+                        <div class="stat-value" id="smokeDetections">—</div>
+                        <div class="stat-foot"><span class="stat-neutral">Detected smoke objects</span></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">SYSTEM UPTIME</span><span class="stat-icon green">◷</span></div>
+                        <div class="stat-value" id="uptimeValue">—</div>
+                        <div class="stat-foot"><span class="stat-neutral">Monitoring session</span></div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel live-panel" id="overviewLivePanel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-kicker">LIVE ENVIRONMENT</div>
+                                <h2>Camera Monitoring</h2>
+                            </div>
+                            <span class="panel-status" id="overviewCameraStatus"><span></span> NOT CONNECTED</span>
+                        </div>
+                        <div class="overview-video">
+                            <img id="overviewFeed" alt="Live camera feed" hidden>
+                            <div class="video-placeholder" id="overviewPlaceholder">
+                                <div class="camera-placeholder-icon">◉</div>
+                                <strong>Awaiting camera connection</strong>
+                                <span>Connect your camera to view real-time AI analysis.</span>
+                                <button class="button button-outline" id="connectFromOverview">Configure Camera</button>
+                            </div>
+                            <div class="video-overlay-top"><span>CAM 01</span><span id="overviewFeedTime">LIVE FEED</span></div>
+                            <div class="video-overlay-bottom"><span class="recording-indicator"></span> <span id="overviewDetectionState">STANDBY</span></div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="camera-meta"><span class="meta-label">SOURCE</span><strong id="overviewSource">No source selected</strong></div>
+                            <button class="text-button" data-go="monitoring">View full monitor ↗</button>
+                        </div>
+                    </article>
+
+                    <article class="panel activity-panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-kicker">EVENT STREAM</div>
+                                <h2>Recent Activity</h2>
+                            </div>
+                            <button class="text-button" data-go="history">View all ↗</button>
+                        </div>
+                        <div class="activity-list" id="recentActivity">
+                            <div class="empty-state compact-empty">
+                                <div class="empty-icon">⌁</div>
+                                <strong>No detection events yet</strong>
+                                <span>Events will appear here when the AI system detects fire or smoke.</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="lower-grid">
+                    <article class="panel chart-panel">
+                        <div class="panel-header">
+                            <div><div class="panel-kicker">ANALYTICS</div><h2>Detection Overview</h2></div>
+                            <span class="chart-legend"><i class="legend-fire"></i> Fire <i class="legend-smoke"></i> Smoke</span>
+                        </div>
+                        <div class="chart-wrap"><canvas id="detectionChart"></canvas></div>
+                        <div class="chart-note">Detection data will populate after the backend records events.</div>
+                    </article>
+                    <article class="panel health-panel">
+                        <div class="panel-header">
+                            <div><div class="panel-kicker">INFRASTRUCTURE</div><h2>System Components</h2></div>
+                            <button class="text-button" data-go="health">Details ↗</button>
+                        </div>
+                        <div class="component-list" id="overviewComponents">
+                            <div class="component-row"><span class="component-symbol">◉</span><span class="component-name">Camera Input</span><span class="component-state offline">Offline</span></div>
+                            <div class="component-row"><span class="component-symbol">✳</span><span class="component-name">YOLOv8 Model</span><span class="component-state offline">Not loaded</span></div>
+                            <div class="component-row"><span class="component-symbol">♬</span><span class="component-name">Audio Alarm</span><span class="component-state offline">Not connected</span></div>
+                            <div class="component-row"><span class="component-symbol">▧</span><span class="component-name">Evidence Storage</span><span class="component-state offline">Standby</span></div>
+                            <div class="component-row"><span class="component-symbol">♧</span><span class="component-name">SMS Service</span><span class="component-state offline">Not configured</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page-section" id="page-monitoring">
+                <div class="page-heading">
+                    <div><div class="eyebrow"><span class="eyebrow-line"></span> REAL-TIME COMPUTER VISION</div><h1>Live <span>Monitoring</span></h1><p class="page-description">Connect a camera and start AI-powered fire and smoke analysis.</p></div>
+                    <div class="heading-actions"><span class="environment-tag"><span class="tiny-green-dot"></span> CAMERA CONTROL</span></div>
+                </div>
+
+                <div class="monitor-layout">
+                    <div class="monitor-main">
+                        <article class="panel monitor-video-panel">
+                            <div class="panel-header">
+                                <div><div class="panel-kicker">PRIMARY CAMERA · CAM 01</div><h2>Live Detection Feed</h2></div>
+                                <span class="panel-status" id="monitorStatus"><span></span> STANDBY</span>
+                            </div>
+                            <div class="monitor-video">
+                                <img id="liveFeed" alt="Annotated live detection stream" hidden>
+                                <div class="video-placeholder large-placeholder" id="monitorPlaceholder">
+                                    <div class="camera-placeholder-icon large">◉</div>
+                                    <strong>Camera feed unavailable</strong>
+                                    <span>Choose a source and connect your camera to begin monitoring.</span>
+                                </div>
+                                <div class="video-overlay-top"><span>EMBERWATCH / CAM-01</span><span id="monitorTimestamp">--:--:--</span></div>
+                                <div class="video-overlay-bottom"><span class="recording-indicator"></span><span id="monitorOverlayStatus">SYSTEM STANDBY</span></div>
+                            </div>
+                            <div class="monitor-controls">
+                                <button class="button button-primary" id="startMonitoring">▶ Start Monitoring</button>
+                                <button class="button button-danger" id="stopMonitoring" disabled>■ Stop</button>
+                                <span class="control-hint" id="cameraControlMessage">Connect a camera source to begin.</span>
+                            </div>
+                        </article>
+
+                        <article class="panel camera-setup-panel">
+                            <div class="panel-header"><div><div class="panel-kicker">INPUT CONFIGURATION</div><h2>Camera Source</h2></div><span class="small-tag">VIDEO INPUT MODULE</span></div>
+                            <div class="form-grid">
+                                <label class="field"><span>Source type</span>
+                                    <select id="sourceType">
+                                        <option value="ip">Android phone / IP Webcam</option>
+                                        <option value="webcam">USB / Laptop webcam</option>
+                                        <option value="rtsp">CCTV / RTSP stream</option>
+                                        <option value="video">Recorded video file</option>
+                                    </select>
+                                </label>
+                                <label class="field"><span>Camera stream URL or device index</span>
+                                    <input id="cameraUrl" type="text" placeholder="http://192.168.1.100:8080/video">
+                                </label>
+                            </div>
+                            <div class="setup-actions"><button class="button button-outline" id="connectCamera">Connect Camera</button><button class="text-button" id="disconnectCamera">Disconnect source</button></div>
+                            <p class="field-help">For Android IP Webcam, enter the stream address ending in <code>/video</code>. Your phone and laptop should be on the same Wi-Fi network.</p>
+                        </article>
+                    </div>
+
+                    <aside class="monitor-side">
+                        <article class="panel detection-state-panel">
+                            <div class="panel-header"><div><div class="panel-kicker">AI ANALYSIS</div><h2>Detection Status</h2></div></div>
+                            <div class="detection-state" id="detectionStateCard">
+                                <div class="state-emblem">✳</div>
+                                <strong id="detectionStateTitle">Standby</strong>
+                                <span id="detectionStateText">Waiting for camera and model connection.</span>
+                            </div>
+                            <div class="confidence-block"><div class="confidence-heading"><span>Latest confidence</span><strong id="latestConfidence">—</strong></div><div class="confidence-track"><span id="confidenceBar"></span></div></div>
+                            <div class="detection-breakdown">
+                                <div><span class="breakdown-dot fire-dot"></span><span>Fire</span><strong id="monitorFireCount">0</strong></div>
+                                <div><span class="breakdown-dot smoke-dot"></span><span>Smoke</span><strong id="monitorSmokeCount">0</strong></div>
+                            </div>
+                        </article>
+                        <article class="panel quick-settings-panel">
+                            <div class="panel-header"><div><div class="panel-kicker">RESPONSE SYSTEMS</div><h2>Quick Controls</h2></div></div>
+                            <div class="toggle-row"><div><strong>Audio alarm</strong><span>Local warning sound</span></div><label class="switch"><input type="checkbox" id="alarmToggle" checked><span></span></label></div>
+                            <div class="toggle-row"><div><strong>SMS notifications</strong><span>External alert service</span></div><label class="switch"><input type="checkbox" id="smsToggle"><span></span></label></div>
+                            <div class="quick-note">These controls save preferences. Actual alarm and SMS actions require backend integration and service configuration.</div>
+                        </article>
+                        <article class="panel model-info-panel">
+                            <div class="panel-header"><div><div class="panel-kicker">MODEL DETAILS</div><h2>AI Engine</h2></div></div>
+                            <div class="model-detail"><span>Architecture</span><strong>YOLOv8</strong></div>
+                            <div class="model-detail"><span>Classes</span><strong>Fire · Smoke</strong></div>
+                            <div class="model-detail"><span>Weights</span><strong>best.pt</strong></div>
+                            <div class="model-detail"><span>Inference</span><strong id="inferenceTime">—</strong></div>
+                        </article>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="page-section" id="page-demonstration">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MODEL CAPABILITIES</div><h1>AI <span>Demonstration</span></h1><p class="page-description">Understand how the computer vision pipeline processes visual information.</p></div></div>
+                <div class="demo-banner"><div class="demo-orb">✳</div><div><strong>YOLOv8 Fire & Smoke Recognition</strong><p>The trained model analyzes incoming frames and identifies objects belonging to the fire and smoke classes.</p></div></div>
+                <div class="pipeline-grid">
+                    <article class="pipeline-card"><span class="pipeline-number">01</span><div class="pipeline-icon">◉</div><h3>Video Input</h3><p>Capture frames from a phone camera, webcam, CCTV stream or recorded video.</p><span class="pipeline-tag">CAMERA MODULE</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">02</span><div class="pipeline-icon">▦</div><h3>Image Processing</h3><p>Prepare incoming frames using OpenCV for AI model inference.</p><span class="pipeline-tag">OPENCV</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">03</span><div class="pipeline-icon">✳</div><h3>AI Detection</h3><p>YOLOv8 identifies fire and smoke objects and returns confidence scores.</p><span class="pipeline-tag">YOLOV8</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">04</span><div class="pipeline-icon">▧</div><h3>Visual Display</h3><p>Show annotated frames with object labels, bounding boxes and confidence.</p><span class="pipeline-tag">LIVE DASHBOARD</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">05</span><div class="pipeline-icon">♬</div><h3>Audio Alarm</h3><p>Trigger a local warning sound when a confirmed detection occurs.</p><span class="pipeline-tag">AUDIO RESPONSE</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">06</span><div class="pipeline-icon">▣</div><h3>Evidence Recording</h3><p>Save detection images and short video clips with event details.</p><span class="pipeline-tag">EVENT STORAGE</span></article>
+                    <article class="pipeline-card"><span class="pipeline-number">07</span><div class="pipeline-icon">♧</div><h3>SMS Notification</h3><p>Send configured notifications to a registered contact when enabled.</p><span class="pipeline-tag">ALERT SERVICE</span></article>
+                </div>
+                <article class="panel demo-explainer"><div class="panel-kicker">DETECTION LOGIC</div><h2>From camera frame to alert</h2><div class="logic-flow"><span>Camera frame</span><b>→</b><span>OpenCV processing</span><b>→</b><span>YOLOv8 inference</span><b>→</b><span>Fire / Smoke decision</span><b>→</b><span>Response modules</span></div><p>Detection confidence is a model estimate, not a guarantee. The system must be tested under varied lighting, distance and environmental conditions.</p></article>
+            </section>
+
+            <section class="page-section" id="page-history">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> EVENT MANAGEMENT</div><h1>Detection <span>History</span></h1><p class="page-description">Review fire and smoke events recorded by the monitoring system.</p></div><button class="button button-outline" id="refreshHistory">↻ Refresh events</button></div>
+                <article class="panel table-panel">
+                    <div class="table-toolbar"><div><strong>Recorded incidents</strong><span id="historyCount">0 events</span></div><div class="table-filters"><select id="historyFilter"><option value="all">All events</option><option value="fire">Fire only</option><option value="smoke">Smoke only</option></select></div></div>
+                    <div class="table-scroll"><table><thead><tr><th>EVENT</th><th>DETECTION TYPE</th><th>CONFIDENCE</th><th>DATE & TIME</th><th>STATUS</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="table-empty">No events have been recorded yet.</td></tr></tbody></table></div>
+                </article>
+            </section>
+
+            <section class="page-section" id="page-evidence">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL EVIDENCE</div><h1>Evidence <span>Gallery</span></h1><p class="page-description">Detection snapshots and recorded clips will be available here.</p></div><button class="button button-outline" id="refreshEvidence">↻ Refresh gallery</button></div>
+                <div class="evidence-grid" id="evidenceGrid"><div class="panel empty-evidence"><div class="empty-icon">▧</div><strong>No evidence available</strong><span>Images and video clips will appear after the evidence module is connected.</span></div></div>
+            </section>
+
+            <section class="page-section" id="page-alerts">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RESPONSE MANAGEMENT</div><h1>Alert <span>Center</span></h1><p class="page-description">Review notification activity and configure response preferences.</p></div></div>
+                <div class="alert-config-grid">
+                    <article class="panel alert-config-card"><div class="panel-kicker">LOCAL RESPONSE</div><div class="alert-card-icon red">♬</div><h2>Audio Alarm</h2><p>Local audio warning for confirmed fire or smoke detections.</p><div class="config-state"><span class="component-state offline" id="alarmServiceStatus">Not connected</span><label class="switch"><input type="checkbox" id="alertAlarmToggle" checked><span></span></label></div></article>
+                    <article class="panel alert-config-card"><div class="panel-kicker">REMOTE RESPONSE</div><div class="alert-card-icon orange">♧</div><h2>SMS Notifications</h2><p>Send event notifications through a configured SMS provider.</p><div class="config-state"><span class="component-state offline" id="smsServiceStatus">Not configured</span><label class="switch"><input type="checkbox" id="alertSmsToggle"><span></span></label></div></article>
+                </div>
+                <article class="panel alert-history-panel"><div class="panel-header"><div><div class="panel-kicker">NOTIFICATION LOG</div><h2>Recent Alerts</h2></div></div><div id="alertHistory" class="alert-history-list"><div class="empty-state"><div class="empty-icon">♧</div><strong>No alerts recorded</strong><span>Alert activity will appear here when response modules are connected.</span></div></div></article>
+            </section>
+
+            <section class="page-section" id="page-health">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PLATFORM DIAGNOSTICS</div><h1>System <span>Health</span></h1><p class="page-description">Monitor the availability of project modules and services.</p></div><button class="button button-outline" id="refreshHealth">↻ Check status</button></div>
+                <div class="health-summary panel"><div class="health-summary-icon">⌁</div><div><strong id="healthSummaryTitle">Waiting for backend connection</strong><span id="healthSummaryText">Component status will update when Flask services report their health.</span></div></div>
+                <div class="health-grid" id="healthGrid">
+                    <article class="panel health-item"><span class="health-item-icon">◉</span><div><strong>Camera Input</strong><span>Video source connection</span></div><b class="component-state offline">Offline</b></article>
+                    <article class="panel health-item"><span class="health-item-icon">✳</span><div><strong>YOLOv8 Model</strong><span>Model loading and inference</span></div><b class="component-state offline">Not loaded</b></article>
+                    <article class="panel health-item"><span class="health-item-icon">▦</span><div><strong>Image Processing</strong><span>OpenCV frame pipeline</span></div><b class="component-state offline">Standby</b></article>
+                    <article class="panel health-item"><span class="health-item-icon">♬</span><div><strong>Audio Alarm</strong><span>Local sound output</span></div><b class="component-state offline">Not connected</b></article>
+                    <article class="panel health-item"><span class="health-item-icon">▧</span><div><strong>Evidence Recording</strong><span>Snapshot and clip storage</span></div><b class="component-state offline">Standby</b></article>
+                    <article class="panel health-item"><span class="health-item-icon">♧</span><div><strong>SMS Notifications</strong><span>External messaging provider</span></div><b class="component-state offline">Not configured</b></article>
+                </div>
+            </section>
+
+            <section class="page-section" id="page-settings">
+                <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONFIGURATION</div><h1>System <span>Settings</span></h1><p class="page-description">Manage detection preferences and response options.</p></div></div>
+                <div class="settings-layout">
+                    <article class="panel settings-card">
+                        <div class="panel-header"><div><div class="panel-kicker">AI CONFIGURATION</div><h2>Detection Preferences</h2></div></div>
+                        <label class="field"><span>Confidence threshold <strong id="thresholdValue">30%</strong></span><input type="range" id="confidenceThreshold" min="10" max="90" value="30"><small>Detections below this confidence may be ignored. Adjust only after testing.</small></label>
+                        <div class="setting-divider"></div>
+                        <div class="toggle-row"><div><strong>Enable audio alarm</strong><span>Allow local alarm response</span></div><label class="switch"><input type="checkbox" id="settingsAlarm" checked><span></span></label></div>
+                        <div class="toggle-row"><div><strong>Enable SMS notifications</strong><span>Allow configured SMS response</span></div><label class="switch"><input type="checkbox" id="settingsSms"><span></span></label></div>
+                        <div class="setting-divider"></div>
+                        <label class="field"><span>SMS recipient number</span><input type="tel" id="recipientPhone" placeholder="+91XXXXXXXXXX"><small>Requires an SMS provider configured on the backend.</small></label>
+                        <button class="button button-primary" id="saveSettings">Save Preferences</button><span class="save-message" id="settingsMessage"></span>
+                    </article>
+                    <article class="panel settings-info">
+                        <div class="panel-kicker">ABOUT THIS PROJECT</div><div class="settings-logo">✳</div><h2>EmberWatch</h2><p>AI-Based Fire and Smoke Detection System</p>
+                        <div class="model-detail"><span>Detection model</span><strong>YOLOv8</strong></div>
+                        <div class="model-detail"><span>Framework</span><strong>Flask + OpenCV</strong></div>
+                        <div class="model-detail"><span>Target classes</span><strong>Fire / Smoke</strong></div>
+                        <div class="model-detail"><span>Project type</span><strong>Academic prototype</strong></div>
+                        <div class="disclaimer">This prototype is intended for demonstration and research. It is not a certified fire safety or life-safety system.</div>
+                    </article>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>EMBERWATCH <i>•</i> AI FIRE & SMOKE DETECTION</span>
+                <span>INTELLIGENCE FOR A SAFER ENVIRONMENT</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
